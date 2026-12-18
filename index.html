@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Valmont Studio — Sua presença digital. Em outro nível.">
+  <title>Valmont Studio | Experiências digitais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #11110f;
+      --panel: #191916;
+      --cream: #f1eee7;
+      --muted: #a5a198;
+      --gold: #c7aa79;
+      --line: rgba(241,238,231,.13);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    header {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      letter-spacing: 3px;
+    }
+
+    .logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav-links a:hover { color: var(--cream); }
+
+    .nav-button, .button {
+      border: 1px solid var(--gold);
+      padding: 13px 22px;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: inline-block;
+      transition: .3s;
+    }
+
+    .nav-button:hover, .button:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      right: -100px;
+      top: 80px;
+      border: 1px solid rgba(199,170,121,.16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 65px rgba(199,170,121,.025),
+                  0 0 0 130px rgba(199,170,121,.02);
+    }
+
+    .hero-content {
+      max-width: 740px;
+      position: relative;
+      z-index: 1;
+      padding: 90px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 10px;
+      margin-bottom: 28px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      line-height: 1.12;
+    }
+
+    h1 {
+      font-size: clamp(48px, 7vw, 88px);
+      letter-spacing: -2px;
+    }
+
+    h1 em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 480px;
+      margin: 28px 0 35px;
+      font-size: 15px;
+    }
+
+    .section { padding: 110px 0; }
+
+    .section-label {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 10px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(38px, 5vw, 58px);
+      max-width: 700px;
+    }
+
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 55px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      max-width: 350px;
+      font-size: 14px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .service {
+      background: var(--panel);
+      padding: 38px 30px;
+      min-height: 250px;
+    }
+
+    .service small {
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .service h3 {
+      font-size: 27px;
+      margin: 25px 0 15px;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .about {
+      background: var(--cream);
+      color: var(--bg);
+    }
+
+    .about .section-label { color: #92754d; }
+
+    .about p {
+      max-width: 650px;
+      margin-top: 25px;
+      color: #5f5b53;
+      font-size: 15px;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 55px;
+    }
+
+    .plan {
+      border: 1px solid var(--line);
+      padding: 35px 28px;
+      background: var(--panel);
+    }
+
+    .plan.featured {
+      border-color: var(--gold);
+    }
+
+    .plan h3 { font-size: 29px; margin: 20px 0; }
+
+    .plan p {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 65px;
+    }
+
+    .plan .button {
+      margin-top: 28px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .contact {
+      text-align: center;
+      padding: 130px 0;
+    }
+
+    .contact h2 { margin: auto; }
+
+    .contact p {
+      color: var(--muted);
+      margin: 25px auto 35px;
+      max-width: 480px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 35px 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media(max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { min-height: 570px; }
+      .hero::after { opacity: .4; right: -350px; }
+      .intro { display: block; }
+      .intro p { margin-top: 22px; }
+      .services, .plans { grid-template-columns: 1fr; }
+      .section { padding: 80px 0; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">VALMONT<span>.</span></a>
+        <div class="nav-links">
+          <a href="#studio">O Studio</a>
+          <a href="#servicos">Soluções</a>
+          <a href="#planos">Planos</a>
+        </div>
+        <a href="#contato" class="nav-button">Vamos conversar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Estratégia · Design · Tecnologia</div>
+          <h1>Sua presença digital.<br><em>Em outro nível.</em></h1>
+          <p>
+            Criamos experiências digitais que conectam marcas,
+            valorizam negócios e transformam a maneira como
+            sua empresa é percebida.
+          </p>
+          <a href="#planos" class="button">Conheça nossas soluções ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="container">
+        <div class="intro">
+          <div>
+            <div class="section-label">O que fazemos</div>
+            <h2>Ideias que ganham<br>forma e presença.</h2>
+          </div>
+          <p>
+            Unimos criatividade, tecnologia e estratégia
+            para construir uma presença digital consistente
+            e alinhada à identidade de cada negócio.
+          </p>
+        </div>
+
+        <div class="services">
+          <article class="service">
+            <small>01 / DIGITAL</small>
+            <h3>Desenvolvimento web</h3>
+            <p>Sites institucionais e experiências digitais
+            pensadas para apresentar e valorizar marcas.</p>
+          </article>
+          <article class="service">
+            <small>02 / DESIGN</small>
+            <h3>Design estratégico</h3>
+            <p>Identidades visuais e materiais que
+            comunicam profissionalismo e personalidade.</p>
+          </article>
+          <article class="service">
+            <small>03 / INOVAÇÃO</small>
+            <h3>Soluções com IA</h3>
+            <p>Aplicações e recursos inteligentes para
+            modernizar processos e experiências.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="studio">
+      <div class="container">
+        <div class="section-label">Valmont Studio</div>
+        <h2>O digital deve refletir<br>a grandeza da sua marca.</h2>
+        <p>
+          Acreditamos que cada negócio merece uma presença
+          digital à altura de suas ideias. Por isso, combinamos
+          estética, funcionalidade e tecnologia em projetos
+          desenvolvidos com atenção a cada detalhe.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="section-label">Nossas soluções</div>
+        <h2>O próximo passo<br>da sua marca começa aqui.</h2>
+
+        <div class="plans">
+          <article class="plan">
+            <div class="section-label">01 / ESSENCIAL</div>
+            <h3>Start</h3>
+            <p>Uma presença digital profissional
+            para dar os primeiros passos.</p>
+            <a href="#" class="button">Conhecer plano ↗</a>
+          </article>
+
+          <article class="plan featured">
+            <div class="section-label">02 / COMPLETO</div>
+            <h3>Premium</h3>
+            <p>Mais possibilidades e uma experiência
+            digital mais completa para sua marca.</p>
+            <a href="#" class="button">Conhecer plano ↗</a>
+          </article>
+
+          <article class="plan">
+            <div class="section-label">03 / EXCLUSIVO</div>
+            <h3>Signature</h3>
+            <p>Uma solução personalizada para
+            projetos que exigem mais exclusividade.</p>
+            <a href="#" class="button">Conhecer plano ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="container">
+        <div class="section-label">Seu próximo projeto</div>
+        <h2>Vamos construir algo extraordinário?</h2>
+        <p>
+          Sua marca tem uma história para contar.
+          Vamos criar a experiência digital certa para ela.
+        </p>
+        <a href="mailto:studiovalmontoficial@gmail.com"
+           class="button">Entre em contato ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="logo">VALMONT<span>.</span></span>
+      <span>© 2026 Valmont Studio. Todos os direitos reservados.</span>
+      <span>Sua presença digital. Em outro nível.</span>
+    </div>
+  </footer>
+</body>
+</html>
